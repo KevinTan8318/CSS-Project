@@ -1,0 +1,68 @@
+body {
+  background: rgb(50, 50, 50);
+  /* transition-duration: 400ms; */
+}
+
+.boxClass {
+  width: 75px;
+  height: 75px;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white;
+  font-family: sans-serif;
+}
+
+.buttonClass {
+  width: 100%;
+  height: 65px;
+  background: rgb(129, 131, 132);
+  /* border: 3px solid #514747; */
+  border-radius: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white;
+  font-family: sans-serif;
+}
+
+.EnterButton {
+  width: 100%;
+  height: 65px;
+  text-align: center;
+  background: rgb(43, 176, 107);
+  border-radius: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white;
+  font-family: sans-serif;
+}
+.ExitButton {
+  width: 100%;
+  height: 65px;
+  background: rgb(201, 2, 2);
+  border-radius: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: white;
+  font-family: sans-serif;
+}
+
+.buttonClass:hover {
+  background: rgb(88, 88, 88);
+}
+
+.ExitButton:hover{
+  background: rgb(165, 2, 2);
+}
+
+.EnterButton:hover{
+  background: rgb(33, 133, 81);
+}

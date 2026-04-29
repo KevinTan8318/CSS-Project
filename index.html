@@ -1,0 +1,178 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="java.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      id="StartMenu"
+      class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8"
+    >
+      <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+        <img
+          src="Images/icon.png"
+          alt="Your Company"
+          class="mx-auto h-16 w-auto"
+        />
+
+        <h2 class="mt-5 text-center text-2xl/9 tracking-tight text-white">
+          Get 6 chances to guess a word.
+        </h2>
+      </div>
+
+      <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+        <button
+          class="mt-5 flex w-full justify-center rounded-md bg-rose-500 py-4 font-semibold text-white hover:bg-rose-400"
+        >
+          Mode
+        </button>
+
+        <button
+          class="mt-5 flex w-full justify-center rounded-md bg-gray-500 py-4 font-semibold text-white hover:bg-gray-400"
+        >
+          Settings
+        </button>
+
+        <button
+          id="Start-Round"
+          type="submit"
+          class="mt-5 flex w-full justify-center rounded-md bg-indigo-500 px-3 py-4 text-sm/50 font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+        >
+          Play
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="RoundMenu"
+      class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8"
+    >
+      <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+
+
+
+
+        <div class="mt-5">
+          <div
+            class="grid place-items-center grid grid-cols-[repeat(5,60px)] gap-[20px]"
+          >
+            <div id="1" class="boxClass"></div>
+            <div id="2" class="boxClass"></div>
+            <div id="3" class="boxClass"></div>
+            <div id="4" class="boxClass"></div>
+            <div id="5" class="boxClass"></div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <div
+            class="grid place-items-center grid grid-cols-[repeat(5,60px)] gap-[20px]"
+          >
+            <div id="6" class="boxClass"></div>
+            <div id="7" class="boxClass"></div>
+            <div id="8" class="boxClass"></div>
+            <div id="9" class="boxClass"></div>
+            <div id="10" class="boxClass"></div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <div
+            class="grid place-items-center grid grid-cols-[repeat(5,60px)] gap-[20px]"
+          >
+            <div id="11" class="boxClass"></div>
+            <div id="12" class="boxClass"></div>
+            <div id="13" class="boxClass"></div>
+            <div id="14" class="boxClass"></div>
+            <div id="15" class="boxClass"></div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <div
+            class="grid place-items-center grid grid-cols-[repeat(5,60px)] gap-[20px]"
+          >
+            <div id="16" class="boxClass"></div>
+            <div id="17" class="boxClass"></div>
+            <div id="18" class="boxClass"></div>
+            <div id="19" class="boxClass"></div>
+            <div id="20" class="boxClass"></div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <div
+            class="grid place-items-center grid grid-cols-[repeat(5,60px)] gap-[20px]"
+          >
+            <div id="21" class="boxClass"></div>
+            <div id="22" class="boxClass"></div>
+            <div id="23" class="boxClass"></div>
+            <div id="24" class="boxClass"></div>
+            <div id="25" class="boxClass"></div>
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <div
+            class="grid place-items-center grid grid-cols-[repeat(5,60px)] gap-[20px]"
+          >
+            <div id="26" class="boxClass"></div>
+            <div id="27" class="boxClass"></div>
+            <div id="28" class="boxClass"></div>
+            <div id="29" class="boxClass"></div>
+            <div id="30" class="boxClass"></div>
+          </div>
+        </div>
+
+        <div class="mt-10 flex justify-center">
+          <div class="grid grid-cols-[repeat(10,55px)] gap-[5px]">
+            <button id="Button" class="ButtonClass">Q</button>
+            <button id="Button" class="ButtonClass">W</button>
+            <button id="Button" class="ButtonClass">E</button>
+            <button id="Button" class="ButtonClass">R</button>
+            <button id="Button" class="ButtonClass">T</button>
+            <button id="Button" class="ButtonClass">Y</button>
+            <button id="Button" class="ButtonClass">U</button>
+            <button id="Button" class="ButtonClass">I</button>
+            <button id="Button" class="ButtonClass">O</button>
+            <button id="Button" class="ButtonClass">P</button>
+          </div>
+        </div>
+
+        <div class="mt-2 flex justify-center">
+          <div class="grid grid-cols-[repeat(9,55px)] gap-[5px]">
+            <button id="Button" class="ButtonClass">A</button>
+            <button id="Button" class="ButtonClass">S</button>
+            <button id="Button" class="ButtonClass">D</button>
+            <button id="Button" class="ButtonClass">F</button>
+            <button id="Button" class="ButtonClass">G</button>
+            <button id="Button" class="ButtonClass">H</button>
+            <button id="Button" class="ButtonClass">J</button>
+            <button id="Button" class="ButtonClass">K</button>
+            <button id="Button" class="ButtonClass">L</button>
+          </div>
+        </div>
+
+        <div class="mt-2 flex justify-center">
+          <div class="grid grid-cols-[repeat(9,55px)] gap-[5px]">
+            <button id="Button" class="EnterButton">✔</button>
+            <button id="Button" class="ButtonClass">Z</button>
+            <button id="Button" class="ButtonClass">X</button>
+            <button id="Button" class="ButtonClass">C</button>
+            <button id="Button" class="ButtonClass">V</button>
+            <button id="Button" class="ButtonClass">B</button>
+            <button id="Button" class="ButtonClass">N</button>
+            <button id="Button" class="ButtonClass">M</button>
+            <button id="Button" class="ExitButton">X</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
