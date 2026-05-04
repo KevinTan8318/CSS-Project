@@ -1,45 +1,93 @@
-// Start functions
 let StartMenu = document.getElementById("StartMenu");
 let RoundMenu = document.getElementById("RoundMenu");
 let StartButton = document.getElementById("Start-Round");
 
-StartButton.addEventListener("click", beginMatch);
-let currentPosition = 1;
-let rowFull = false
+let currentPosition = 0;
+let currentRow = 0;
+let currentCol = 0;
+let rowFull = false;
+let gameStarted = false;
 
-let randomWord = "CANDY"
+let randomWord = "CANDY";
+
+const boxes = Array.from(document.querySelectorAll(".boxClass"));
+
+StartButton.addEventListener("click", beginMatch);
+
+function beginMatch() {
+  StartMenu.style.display = "none";
+  RoundMenu.style.display = "block";
+  gameStarted = true;
+  document.addEventListener("keydown", keyPressed);
+}
 
 function keyPressed(keyInfo) {
+  if (!gameStarted) return;
 
-  let key = keyInfo.key;
+  let key = keyInfo.key.toUpperCase();
 
-  if (key == "Enter" && (currentPosition == 6 || currentPosition == 11 || currentPosition == 16 || currentPosition == 21 || currentPosition == 26 || currentPosition == 31) && currentPosition != 31){
-    rowFull = false
+  if (key === "BACKSPACE") {
+    if (currentCol > 0) {
+      currentCol -= 1;
+      currentPosition -= 1;
+      boxes[currentPosition].innerHTML = "";
+      rowFull = false;
+    }
+    return;
+  }
 
+  if (key === "ENTER") {
+    if (rowFull) {
+      colorGuess();
+      currentRow += 1;
+      currentCol = 0;
+      currentPosition = currentRow * 5;
+      rowFull = false;
+    }
+    return;
+  }
 
-  } else if (key == "Backspace" && currentPosition > 1 && (currentPosition != 7 || currentPosition != 12 || currentPosition != 17 || currentPosition != 22 || currentPosition != 27)) {
-
-    if (document.getElementById(currentPosition) && (currentPosition == 6 || currentPosition == 12 || currentPosition == 17 || currentPosition == 22 || currentPosition == 27)) 
-      return
-
-    currentPosition -= 1;
-    rowFull = false
-    document.getElementById(currentPosition).innerHTML = "";
-  } else if (key.length == 1 && key.match(/[a-z]/i) && rowFull != true){
-    document.getElementById(currentPosition).innerHTML = key;
+  if (key.length === 1 && key.match(/[A-Z]/) && currentCol < 5) {
+    boxes[currentPosition].innerHTML = key;
     currentPosition += 1;
-    console.log(currentPosition);
+    currentCol += 1;
 
-    if (currentPosition == 6 || currentPosition == 11 || currentPosition == 16 || currentPosition == 21 || currentPosition == 26 || currentPosition == 31)
-      rowFull = true
+    if (currentCol === 5) {
+      rowFull = true;
+    }
   }
 }
 
-function beginMatch() {
-  StartMenu.style.display = "none"; // Hide the start menu after pressing button
-  RoundMenu.style.display = "block";
+function colorGuess() {
+  let guess = "";
 
-  document.addEventListener("keydown", keyPressed);
+  for (let i = currentRow * 5; i < currentRow * 5 + 5; i++) {
+    guess += boxes[i].innerText;
+  }
+
+  let wordArray = randomWord.split("");
+  let guessArray = guess.split("");
+
+  for (let i = 0; i < 5; i++) {
+    if (guessArray[i] === wordArray[i]) {
+      boxes[currentRow * 5 + i].style.background = "green";
+      wordArray[i] = null;
+      guessArray[i] = null;
+    }
+  }
+
+  for (let i = 0; i < 5; i++) {
+    if (guessArray[i] !== null) {
+      let index = wordArray.indexOf(guessArray[i]);
+
+      if (index !== -1) {
+        boxes[currentRow * 5 + i].style.background = "gold";
+        wordArray[index] = null;
+      } else {
+        boxes[currentRow * 5 + i].style.background = "black";
+      }
+    }
+  }
 }
 
 function initialize() {
